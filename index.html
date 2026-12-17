@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Merry Christmas, Nere!</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg">
-  <link rel="preload" as="image" href="green.jpg">
+  <link rel="preload" as="image" href="green.jpg" fetchpriority="high">
   <style>
     html, body {
       min-height: 100vh;
@@ -15,7 +15,7 @@
     }
 
     body {
-      background: url("green.jpg") center / 100% 100% no-repeat fixed #143628;
+      background: url("green.jpg") center / 100% 100% no-repeat fixed #3c563f;
       font-family: Georgia, serif;
       display: flex;
       justify-content: center;
@@ -1288,7 +1288,7 @@
   </style>
 </head>
 <body>
-  <img src="green.jpg" alt="" class="bg-image-layer" aria-hidden="true">
+  <img src="green.jpg" alt="" class="bg-image-layer" aria-hidden="true" decoding="sync" fetchpriority="high">
   <div class="tree-starlight-layer" id="tree-starlight-layer" aria-hidden="true">
     <div class="tree-star-aura" id="tree-star-aura"></div>
   </div>
