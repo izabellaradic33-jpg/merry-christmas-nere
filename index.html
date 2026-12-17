@@ -36,68 +36,10 @@
       user-select: none;
     }
 
-    /* Fairy lights & starlight radiating from the star at the top of the tree */
-    .tree-starlight-layer {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 3;
-    }
-
+    /* Hidden safely via CSS so JS references never break */
+    .tree-starlight-layer,
     .tree-star-aura {
-      position: fixed;
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      background: radial-gradient(
-        circle,
-        rgba(255, 250, 210, 0.92) 0%,
-        rgba(255, 215, 110, 0.52) 34%,
-        rgba(255, 195, 80, 0.16) 62%,
-        rgba(255, 195, 80, 0) 76%
-      );
-      filter: blur(4px);
-      pointer-events: none;
-      z-index: 3;
-      animation: starPulse 2.6s ease-in-out infinite;
-    }
-
-    @keyframes starPulse {
-      0%, 100% {
-        transform: translate(-50%, -50%) scale(0.92);
-        opacity: 0.78;
-      }
-      50% {
-        transform: translate(-50%, -50%) scale(1.22);
-        opacity: 1;
-      }
-    }
-
-    .fairy-sparkle {
-      position: fixed;
-      border-radius: 50%;
-      background: radial-gradient(circle, #ffffff 0%, #ffe680 55%, rgba(255, 196, 61, 0) 100%);
-      box-shadow: 0 0 10px #ffe680, 0 0 20px rgba(255, 214, 102, 0.85);
-      pointer-events: none;
-      z-index: 4;
-      will-change: transform, opacity;
-      animation: fairyDrift var(--spark-dur, 2.8s) ease-out forwards;
-    }
-
-    @keyframes fairyDrift {
-      0% {
-        transform: translate(-50%, -50%) scale(0.35);
-        opacity: 0;
-      }
-      18% {
-        opacity: 1;
-      }
-      100% {
-        transform: translate(calc(-50% + var(--dx, 40px)), calc(-50% + var(--dy, -70px))) scale(1.15);
-        opacity: 0;
-      }
+      display: none !important;
     }
 
     /* Tiny sparkle pop when a sticker sprinkle is clicked */
@@ -122,6 +64,21 @@
       100% {
         transform: translate(calc(-50% + var(--bx, 20px)), calc(-50% + var(--by, -20px))) scale(0);
         opacity: 0;
+      }
+    }
+
+    @keyframes sealWaxPop {
+      0% {
+        transform: translateY(-78px) scale(1);
+      }
+      38% {
+        transform: translateY(-86px) scale(1.22) rotate(-6deg);
+      }
+      70% {
+        transform: translateY(-76px) scale(0.94) rotate(4deg);
+      }
+      100% {
+        transform: translateY(-78px) scale(1) rotate(0deg);
       }
     }
 
@@ -288,6 +245,36 @@
       opacity: 1;
       transform: translate(-50%, calc(-100% - 10px)) scale(1);
     }
+.sticker-reaction-tag {
+      position: fixed;
+      z-index: 30;
+      background-color: #faf4e8;
+      color: #2b2118;
+      border: 1.5px solid #d4af37;
+      border-radius: 14px;
+      padding: 4px 10px;
+      font-family: Georgia, serif;
+      font-size: 11.5px;
+      font-style: italic;
+      font-weight: normal;
+      letter-spacing: 0.2px;
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      transform: translate(-50%, calc(-100% - 8px)) scale(1);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+
+    .sticker-reaction-tag::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0 6px;
+      border-style: solid;
+      border-color: #d4af37 transparent transparent transparent;
+    }
 
     @keyframes stickerFall {
       0% {
@@ -387,21 +374,27 @@
     .santa-question-wrap {
       position: relative;
       z-index: 1;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.85s ease, transform 0.85s ease;
-    }
-
-    .santa-question-wrap.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: none;
     }
 
     .santa-question {
       font-size: clamp(17px, 3.1vw, 20.5px);
-      line-height: 1.52;
+      line-height: 1.54;
       margin: 0 0 22px;
       color: #1a1410;
+    }
+
+    .santa-speaker-setup {
+      display: block;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .santa-speaker-setup.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .santa-speaker {
@@ -415,11 +408,49 @@
       font-style: normal;
     }
 
+    .drama-line {
+      display: inline;
+    }
+
+    .drama-name {
+      display: block;
+      margin-top: 8px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drama-name.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .drama-verdict-q {
+      display: block;
+      margin-top: 4px;
+      opacity: 0;
+      transform: translateY(9px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drama-verdict-q.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .choice-row {
       display: flex;
       justify-content: center;
       gap: 16px;
       flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .choice-row.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     @keyframes choiceShake {
@@ -849,10 +880,12 @@
       position: relative;
       z-index: 7;
       transform: translateY(-78px);
+      animation: sealWaxPop 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .envelope.pulled #open-btn {
       transform: translateY(-243px);
+      animation: none;
     }
 
     .envelope-back-btn {
@@ -1305,10 +1338,14 @@
     <p class="intro-await" id="intro-await">Something special is waiting for you...</p>
     <div class="santa-question-wrap" id="santa-question-wrap">
       <p class="santa-question">
-        <span class="santa-speaker">IZABELLA CLAUS:</span>
-        Before I hand this over, I have one question. Nerea... were you naughty or nice this year? Choose wisely.
+        <span class="santa-speaker-setup" id="drama-setup">
+          <span class="santa-speaker">Part-Time Santa (Izabella):</span>
+          <span class="drama-line">Now before I hand this over, you have to answer one deadly serious question.</span>
+        </span>
+        <span class="drama-name" id="drama-name">Nerea...</span>
+        <span class="drama-verdict-q" id="drama-verdict-q">Were you naughty or nice this year? Choose wisely.</span>
       </p>
-      <div class="choice-row">
+      <div class="choice-row" id="choice-row">
         <button type="button" class="tick-choice" id="naughty-btn" data-choice="naughty">
           <span class="tick-box" aria-hidden="true"></span>
           <span>Naughty</span>
@@ -1335,6 +1372,7 @@
           <p>Also, I haven't forgotten about the watch list you gave me… I promise I'm going to get to it soon (assuming I won't get distracted half way)🤗</p>
           <p>I look forward to our conversations everyday and I love getting to know you. I hope you know I'm always here to cheer you on and I’ll forever support you, bubba. I’m forever thankful that you’re in my life. I hope today treats you gently and I hope this cheers you up even just a little. Merry Christmas Nere,</p>
           <p>Te quiero!💞</p>
+
           <div class="card-footer-area">
             <img src="aritree.jpg" alt="Ariana Grande wearing a Christmas tree headpiece" class="ari-tree-img">
             <div class="signoff-center">
@@ -1453,32 +1491,7 @@
     }
 
     function emitFairyLightsFromStar(count = 7) {
-      const starPos = positionTreeStarlight();
-      if (!starPos) return;
-
-      for (let i = 0; i < count; i++) {
-        const spark = document.createElement("span");
-        const size = 5 + Math.random() * 6;
-        const angle = -Math.PI * 0.92 + Math.random() * Math.PI * 0.84;
-        const distance = 45 + Math.random() * 115;
-        const dx = Math.cos(angle) * distance;
-        const dy = Math.sin(angle) * distance - 12;
-        const dur = (2.1 + Math.random() * 1.6).toFixed(2);
-
-        spark.className = "fairy-sparkle";
-        spark.style.width = `${size.toFixed(1)}px`;
-        spark.style.height = `${size.toFixed(1)}px`;
-        spark.style.left = `${starPos.x}px`;
-        spark.style.top = `${starPos.y}px`;
-        spark.style.setProperty("--dx", `${dx.toFixed(1)}px`);
-        spark.style.setProperty("--dy", `${dy.toFixed(1)}px`);
-        spark.style.setProperty("--spark-dur", `${dur}s`);
-
-        treeStarlightLayer.appendChild(spark);
-        setTimeout(() => {
-          if (spark.isConnected) spark.remove();
-        }, (parseFloat(dur) + 0.15) * 1000);
-      }
+      return;
     }
 
     function emitClickBurstAt(clientX, clientY) {
@@ -2015,7 +2028,248 @@
         confettiLayer.appendChild(img);
       }
     }
+const hoverReactionPhrases = [
+      "oooh 👀",
+      "sure....",
+      "makes sense makes sense",
+      "are you sure about that? 👀",
+      "seriously??",
+      "bold choice",
+      "you don't say",
+      "mhm...",
+      "interesting",
+      "hmmm",
+      "is that so?",
+      "gasp",
+      "part-time santa's watching",
+      "sounds about right",
+      "noted"
+    ];
 
+    const MAX_HOVER_REACTION_STICKERS = 5;
+    let isHoveringChoiceBtn = false;
+    let activeReactionItems = [];
+
+    function isChoiceButtonInteractable(btn) {
+      if (!btn) return false;
+      const gate = document.getElementById("intro-gate");
+      const choices = document.getElementById("choice-row");
+      if (!gate || gate.classList.contains("hidden")) return false;
+      if (!choices || !choices.classList.contains("visible")) return false;
+
+      const choiceStyle = getComputedStyle(choices);
+      if (parseFloat(choiceStyle.opacity) < 0.5) return false;
+
+      const btnStyle = getComputedStyle(btn);
+      if (btnStyle.display === "none" || btnStyle.visibility === "hidden" || parseFloat(btnStyle.opacity) < 0.5) {
+        return false;
+      }
+
+      const rect = btn.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0;
+    }
+
+    function clearStickerHoverReactions() {
+      activeReactionItems.forEach((item) => {
+        if (item.tag && item.tag.isConnected) item.tag.remove();
+      });
+      activeReactionItems = [];
+    }
+
+    function pickRandomHoverPhrases(count) {
+      const shuffled = [...hoverReactionPhrases];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled.slice(0, count);
+    }
+function getReactionObstacles() {
+      const obstacles = [];
+      const selectors = [
+        "#intro-gate",
+        "#choice-row",
+        "#naughty-btn",
+        "#nice-btn",
+        "#corner-tree",
+        "#corner-kittens",
+        ".audio-dock",
+        "#pickup-bubble"
+      ];
+
+      selectors.forEach((sel) => {
+        document.querySelectorAll(sel).forEach((el) => {
+          const style = getComputedStyle(el);
+          if (
+            style.display === "none" ||
+            style.visibility === "hidden" ||
+            parseFloat(style.opacity) <= 0.05
+          ) {
+            return;
+          }
+          const rect = el.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            obstacles.push(rect);
+          }
+        });
+      });
+
+      return obstacles;
+    }
+
+    function rectsOverlap(a, b, pad = 8) {
+      return !(
+        a.right + pad < b.left ||
+        a.left - pad > b.right ||
+        a.bottom + pad < b.top ||
+        a.top - pad > b.bottom
+      );
+    }
+
+    function getBubbleBoxForSticker(stickerRect, textLength) {
+      const approxWidth = Math.max(68, Math.min(210, textLength * 7.2 + 24));
+      const approxHeight = 32;
+      const centerX = stickerRect.left + stickerRect.width / 2;
+      const bottomY = stickerRect.top - 8;
+
+      return {
+        left: centerX - approxWidth / 2,
+        right: centerX + approxWidth / 2,
+        top: bottomY - approxHeight,
+        bottom: bottomY
+      };
+    }
+
+    function isStickerBubbleClear(sticker, phraseText, obstacles) {
+      const rect = sticker.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return false;
+
+      const bubble = getBubbleBoxForSticker(rect, phraseText.length);
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      if (
+        bubble.left < 12 ||
+        bubble.right > vw - 12 ||
+        bubble.top < 12 ||
+        bubble.bottom > vh - 12
+      ) {
+        return false;
+      }
+
+      for (const obs of obstacles) {
+        if (rectsOverlap(bubble, obs, 8)) {
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    function showRandomStickerReactions(btn) {
+      if (!isChoiceButtonInteractable(btn)) {
+        isHoveringChoiceBtn = false;
+        clearStickerHoverReactions();
+        return;
+      }
+
+      isHoveringChoiceBtn = true;
+      clearStickerHoverReactions();
+
+      const obstacles = getReactionObstacles();
+      const allStickers = Array.from(document.querySelectorAll(".sticker-confetti"));
+
+      for (let i = allStickers.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [allStickers[i], allStickers[j]] = [allStickers[j], allStickers[i]];
+      }
+
+      const chosenPhrases = pickRandomHoverPhrases(
+        Math.min(MAX_HOVER_REACTION_STICKERS, hoverReactionPhrases.length)
+      );
+      let phraseIndex = 0;
+
+      for (const sticker of allStickers) {
+        if (activeReactionItems.length >= MAX_HOVER_REACTION_STICKERS) break;
+        const phrase =
+          chosenPhrases[phraseIndex % chosenPhrases.length] || hoverReactionPhrases[0];
+
+        if (!isStickerBubbleClear(sticker, phrase, obstacles)) {
+          continue;
+        }
+
+        const rect = sticker.getBoundingClientRect();
+        const tag = document.createElement("div");
+        tag.className = "sticker-reaction-tag";
+        tag.textContent = phrase;
+        tag.style.left = `${rect.left + rect.width / 2}px`;
+        tag.style.top = `${rect.top}px`;
+        document.body.appendChild(tag);
+
+        activeReactionItems.push({ tag, sticker, phrase });
+        obstacles.push(getBubbleBoxForSticker(rect, phrase.length));
+        phraseIndex++;
+      }
+    }
+
+    function syncStickerReactionPositions() {
+      if (!isHoveringChoiceBtn) return;
+
+      const hoveredBtn = document.querySelector("#naughty-btn:hover, #nice-btn:hover");
+      if (!isChoiceButtonInteractable(hoveredBtn)) {
+        isHoveringChoiceBtn = false;
+        clearStickerHoverReactions();
+        return;
+      }
+
+      activeReactionItems = activeReactionItems.filter((item) => {
+        if (!item.sticker || !item.sticker.isConnected) {
+          if (item.tag && item.tag.isConnected) item.tag.remove();
+          return false;
+        }
+        const rect = item.sticker.getBoundingClientRect();
+        const bubble = getBubbleBoxForSticker(rect, (item.phrase || "").length);
+        if (
+          bubble.left < 12 ||
+          bubble.right > window.innerWidth - 12 ||
+          bubble.top < 12 ||
+          bubble.bottom > window.innerHeight - 12
+        ) {
+          if (item.tag && item.tag.isConnected) item.tag.remove();
+          return false;
+        }
+        item.tag.style.left = `${rect.left + rect.width / 2}px`;
+        item.tag.style.top = `${rect.top}px`;
+        return true;
+      });
+    }
+    
+
+    document.addEventListener("mouseover", (event) => {
+      const btn = event.target.closest("#naughty-btn, #nice-btn");
+      if (!btn || !isChoiceButtonInteractable(btn)) return;
+      const related = event.relatedTarget;
+      if (related && btn.contains(related)) return;
+      showRandomStickerReactions(btn);
+    });
+
+    document.addEventListener("mouseout", (event) => {
+      const btn = event.target.closest("#naughty-btn, #nice-btn");
+      if (!btn) return;
+      const related = event.relatedTarget;
+      if (related && btn.contains(related)) return;
+      isHoveringChoiceBtn = false;
+      clearStickerHoverReactions();
+    });
+
+    document.addEventListener("click", (event) => {
+      if (event.target.closest("#naughty-btn, #nice-btn")) {
+        isHoveringChoiceBtn = false;
+        clearStickerHoverReactions();
+      }
+    });
+
+    setInterval(syncStickerReactionPositions, 40);
     function createSnowflakes() {
       const isMobile = window.innerWidth <= 600;
       const flakeCount = isMobile ? 28 : 48;
@@ -2051,14 +2305,9 @@
       syncDockOrderBySize();
     });
 
-    setInterval(() => {
-      emitFairyLightsFromStar(3);
-    }, 1100);
-
     syncDockOrderBySize();
     updateDialKnobPosition();
     positionTreeStarlight();
-    emitFairyLightsFromStar(8);
     createStickerConfetti();
     createSnowflakes();
     followRafId = requestAnimationFrame(updateFloatingOverlays);
@@ -2073,7 +2322,10 @@
 
     const introGate = document.getElementById("intro-gate");
     const introAwait = document.getElementById("intro-await");
-    const santaQuestionWrap = document.getElementById("santa-question-wrap");
+    const dramaSetup = document.getElementById("drama-setup");
+    const dramaName = document.getElementById("drama-name");
+    const dramaVerdictQ = document.getElementById("drama-verdict-q");
+    const choiceRow = document.getElementById("choice-row");
     const naughtyBtn = document.getElementById("naughty-btn");
     const niceBtn = document.getElementById("nice-btn");
     const verdictNote = document.getElementById("verdict-note");
@@ -2146,19 +2398,68 @@
     bgMusic.addEventListener("pause", syncCardState);
     toggleHotspot.addEventListener("click", toggleMusic);
 
-    let questionTimer = null;
+    let setupTimer = null;
+    let nameTimer = null;
+    let verdictQTimer = null;
+    let choicesRevealTimer = null;
     let awaitTimer = null;
-    let zoomedTimer = null;
     let promptTimer = null;
     let enableOpenTimer = null;
 
+    function clearDramaTimers() {
+      clearTimeout(setupTimer);
+      clearTimeout(nameTimer);
+      clearTimeout(verdictQTimer);
+      clearTimeout(choicesRevealTimer);
+    }
+
+    function resetDramaBeats() {
+      dramaSetup.classList.remove("visible");
+      dramaName.classList.remove("visible");
+      dramaVerdictQ.classList.remove("visible");
+      choiceRow.classList.remove("visible");
+    }
+
+    function showAllIntroBeatsImmediately() {
+      clearDramaTimers();
+      introAwait.classList.add("visible");
+      dramaSetup.classList.add("visible");
+      dramaName.classList.add("visible");
+      dramaVerdictQ.classList.add("visible");
+      choiceRow.classList.add("visible");
+    }
+
+    function startDramaticIntroBeats() {
+      clearDramaTimers();
+      resetDramaBeats();
+
+      // Beat 2: Izzy Claus + "Now before I hand this over, you have to answer one life changing question."
+      setupTimer = setTimeout(() => {
+        dramaSetup.classList.add("visible");
+      }, 2200);
+
+      // Beat 3: Just her name ("Nerea...") in the same font
+      nameTimer = setTimeout(() => {
+        dramaName.classList.add("visible");
+      }, 4500);
+
+      // Beat 4: "were you naughty or nice this year? Choose wisely."
+      verdictQTimer = setTimeout(() => {
+        dramaVerdictQ.classList.add("visible");
+      }, 6100);
+
+      // Beat 5: Naughty & Nice buttons appear right after
+      choicesRevealTimer = setTimeout(() => {
+        choiceRow.classList.add("visible");
+      }, 7250);
+    }
+
     function revealIntroSequence() {
-      clearTimeout(questionTimer);
       clearTimeout(awaitTimer);
-      clearTimeout(zoomedTimer);
+      clearDramaTimers();
 
       introAwait.classList.remove("visible");
-      santaQuestionWrap.classList.remove("visible");
+      resetDramaBeats();
       introGate.classList.remove("zooming-in");
       introGate.classList.remove("zoomed");
       void introGate.offsetWidth;
@@ -2167,12 +2468,10 @@
       awaitTimer = setTimeout(() => {
         introGate.classList.remove("zooming-in");
         introGate.classList.add("zoomed");
+        // Beat 1: "Something special is waiting for you..."
         introAwait.classList.add("visible");
+        startDramaticIntroBeats();
       }, 1780);
-
-      questionTimer = setTimeout(() => {
-        santaQuestionWrap.classList.add("visible");
-      }, 3450);
     }
 
     window.addEventListener("DOMContentLoaded", () => {
@@ -2191,7 +2490,6 @@
 
       clickedBtn.classList.add("checked");
       clickedBtn.querySelector(".tick-box").textContent = "✓";
-      emitFairyLightsFromStar(14);
 
       if (choice === "naughty") {
         verdictNote.textContent = "I see you've chosen 'Naughty'... lucky for you, I forgive easily (and yes, I can take it back)";
@@ -2261,8 +2559,7 @@
       introGate.classList.remove("hidden");
       introGate.classList.remove("zooming-in");
       introGate.classList.add("zoomed");
-      introAwait.classList.add("visible");
-      santaQuestionWrap.classList.add("visible");
+      showAllIntroBeatsImmediately();
     });
 
     openBtn.addEventListener("click", () => {
